@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Same Film, Two Worlds? · Film-title transcreation explorer</title>
+  <meta name="description" content="Interactive explorer for a 500-entry corpus of English–Chinese film titles in Hong Kong and Taiwan.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B263B'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23F7F5F0' font-family='Georgia,serif'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand"><span class="brand-mark"></span><span>TRAN3620 · Corpus Explorer</span></div>
+        <nav class="site-nav" aria-label="Site">
+          <a href="index.html" id="nav-explorer" aria-current="page">Explorer</a>
+          <a href="codebook.html" id="nav-codebook">Codebook</a>
+          <a href="report.html" id="nav-report">Report</a>
+          <a href="ai.html" id="nav-ai">AI Declaration</a>
+        </nav>
+        <button id="lang-toggle" class="lang-toggle" type="button">繁中</button>
+      </div>
+
+      <div class="hero">
+        <h1 id="site-title">Same Film, Two Worlds?</h1>
+        <p class="lede" id="site-subtitle">English–Chinese film-title transcreation — Hong Kong vs. Taiwan</p>
+        <p id="site-stats" class="site-stats"></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="explorer">
+    <section class="panel filters-panel span-2" aria-label="Filters">
+      <div class="filters-head">
+        <h2 id="filter-heading">Filters</h2>
+        <span id="results-count" class="results-count"></span>
+      </div>
+      <div class="filters-grid">
+        <label class="field field-search">
+          <span id="lbl-search">Search</span>
+          <input id="search" type="search" autocomplete="off" placeholder="Search English or Chinese title">
+        </label>
+        <label class="field"><span id="lbl-region">Region</span><select id="region-filter"></select></label>
+        <label class="field"><span id="lbl-category">Category</span><select id="category-filter"></select></label>
+        <label class="field"><span id="lbl-checked">Human check</span><select id="checked-filter"></select></label>
+        <label class="field"><span id="lbl-genre">Genre</span><select id="genre-filter"></select></label>
+        <label class="field"><span id="lbl-decade">Decade</span><select id="decade-filter"></select></label>
+        <button id="clear-filters" class="clear-btn" type="button">Clear</button>
+      </div>
+      <p id="empty-notice" class="empty-notice" hidden>No entries match the current filters.</p>
+    </section>
+
+    <section class="chart-card span-2" aria-label="Category distribution by region">
+      <div class="card-head">
+        <h2 id="bar-title">Category distribution by region</h2>
+        <button id="bar-toggle" class="chip-btn" type="button">Share of region (%)</button>
+      </div>
+      <p class="fig-caption"><b class="fig-num" id="cap-bar-num">Figure 1.</b> <span id="cap-bar-text">Which strategy does each region use?</span></p>
+      <div id="bar-chart" class="chart" role="img" aria-label="Category distribution by region"></div>
+    </section>
+
+    <section class="chart-card" aria-label="HK to TW shifts">
+      <div class="card-head">
+        <h2 id="sankey-title">HK → TW category shifts</h2>
+      </div>
+      <div class="chart-controls">
+        <label class="ctrl"><span id="lbl-topn">Top-N links</span><input id="sankey-topn" type="range" min="5" max="25" step="1" value="25"><output id="sankey-topn-val">25</output></label>
+        <label class="ctrl"><span id="lbl-minw">Min weight</span><input id="sankey-minw" type="range" min="1" max="25" step="1" value="1"><output id="sankey-minw-val">1</output></label>
+      </div>
+      <p class="fig-caption"><b class="fig-num" id="cap-sankey-num">Figure 2.</b> <span id="cap-sankey-text">When the two regions rename a film differently, which strategy moves where?</span></p>
+      <div id="sankey-note" class="chart-note" hidden></div>
+      <div id="sankey-chart" class="chart tall" role="img" aria-label="HK to TW category shifts"></div>
+    </section>
+
+    <section class="chart-card" aria-label="Region to strategy treemap">
+      <div class="card-head">
+        <h2 id="treemap-title">Region → strategy</h2>
+      </div>
+      <p class="fig-caption"><b class="fig-num" id="cap-treemap-num">Figure 3.</b> <span id="cap-treemap-text">Each region's titles, broken down by strategy.</span></p>
+      <div id="treemap-chart" class="chart tall" role="img" aria-label="Region to strategy treemap"></div>
+    </section>
+
+    <section class="chart-card span-2" aria-label="Category by decade heatmap">
+      <div class="card-head">
+        <h2 id="heatmap-title">Category × decade</h2>
+      </div>
+      <p class="fig-caption"><b class="fig-num" id="cap-heatmap-num">Figure 4.</b> <span id="cap-heatmap-text">Does the mix of strategies change across decades?</span></p>
+      <div id="heatmap-chart" class="chart" role="img" aria-label="Category by decade heatmap"></div>
+    </section>
+
+    <section class="chart-card span-2" aria-label="Word search">
+      <div class="card-head">
+        <h2 id="kwic-title">Word search</h2>
+      </div>
+      <p class="fig-caption" id="kwic-hint">Click a word to search the corpus.</p>
+      <div id="kwic-chips" class="kwic-chips"></div>
+    </section>
+
+    <section class="panel table-panel span-2" aria-label="Corpus table">
+      <div class="card-head">
+        <h2 id="table-title">Corpus table</h2>
+        <div class="table-tools">
+          <button id="csv-export" class="csv-btn" type="button">Download CSV</button>
+        </div>
+      </div>
+      <p class="fig-caption"><b class="fig-num" id="cap-table-num">Table 1.</b> <span id="cap-table-text">The full filtered corpus. Click a column to sort; click a row to see the same film's other regional title.</span></p>
+      <div id="pair-detail" class="pair-detail" hidden></div>
+      <div class="table-wrap">
+        <table id="corpus-table">
+          <thead>
+            <tr>
+              <th data-key="id" scope="col" tabindex="0" role="button" id="th-id">ID<span class="sort-indicator"></span></th>
+              <th data-key="source_text" scope="col" tabindex="0" role="button" id="th-en">English title<span class="sort-indicator"></span></th>
+              <th data-key="target_text" scope="col" tabindex="0" role="button" id="th-zh">Chinese title<span class="sort-indicator"></span></th>
+              <th data-key="region" scope="col" tabindex="0" role="button" id="th-region">Region<span class="sort-indicator"></span></th>
+              <th data-key="category" scope="col" tabindex="0" role="button" id="th-category">Category<span class="sort-indicator"></span></th>
+              <th data-key="year" scope="col" tabindex="0" role="button" id="th-year">Year<span class="sort-indicator"></span></th>
+              <th data-key="genre" scope="col" tabindex="0" role="button" id="th-genre">Genre<span class="sort-indicator"></span></th>
+              <th data-key="human_checked" scope="col" tabindex="0" role="button" id="th-checked">Checked<span class="sort-indicator"></span></th>
+              <th scope="col" id="th-source">Source</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-inner">
+      <p id="footer-note" style="margin:0">Source: Wikidata (CC0 1.0) · retrieved 2026-12-02 · sample seed 2026 · n = 500</p>
+      <p style="margin:0">TRAN3620 Translation Technology · CUHK</p>
+    </div>
+  </footer>
+
+  <script src="vendor/echarts.min.js"></script>
+  <script src="data/corpus.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Use Declaration · Same Film, Two Worlds?</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B263B'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23F7F5F0' font-family='Georgia,serif'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand"><span class="brand-mark"></span><span>TRAN3620 · Corpus Explorer</span></div>
+        <nav class="site-nav" aria-label="Site">
+          <a href="index.html">Explorer</a>
+          <a href="codebook.html">Codebook</a>
+          <a href="report.html">Report</a>
+          <a href="ai.html" aria-current="page">AI Declaration</a>
+        </nav>
+        <button id="lang-toggle" class="lang-toggle" type="button">繁中</button>
+      </div>
+      <div class="hero">
+        <h1><span class="lang-en">AI Use Declaration</span><span class="lang-zh">AI 使用聲明</span></h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="ai">
+    <section class="panel span-2">
+      <h2><span class="lang-en">Tools and models</span><span class="lang-zh">工具與模型</span></h2>
+      <p class="lang-en">The corpus-building, annotation and statistics work used the <b>DeepSeek Harness coding agent</b> (DeepSeek model, <code>deepseek-flash</code>). The interactive website — structure, charts, filtering, search and the bilingual interface — was implemented by <b>Codex</b> (OpenAI). An earlier Codex practice informed the site plan; no data from that exercise is used here.</p>
+      <p class="lang-zh">語料建構、標註與統計，使用 <b>DeepSeek Harness coding agent</b>（DeepSeek 模型，<code>deepseek-flash</code>）。互動網站——結構、圖表、篩選、搜尋與雙語介面——由 <b>Codex</b>（OpenAI）實作。Codex 曾用於另一個練習，僅影響網站規劃，本項目沒有採用該練習的任何數據。</p>
+    </section>
+
+    <section class="panel span-2">
+      <h2><span class="lang-en">What the AI did</span><span class="lang-zh">AI 完成的工作</span></h2>
+      <ul class="lang-en">
+        <li>Wrote and debugged the SPARQL query, filters and seeded sampling script.</li>
+        <li>Drafted the codebook (v1 → v4) and applied first-pass labels to all 500 entries.</li>
+        <li>Computed statistics (χ², Cramér's V, HK→TW transition matrix, subtype shares).</li>
+        <li>Drafted the change logs, Method section and site data files.</li>
+      </ul>
+      <ul class="lang-zh">
+        <li>撰寫並除錯 SPARQL 查詢、過濾條件與固定種子抽樣腳本。</li>
+        <li>起草 codebook（v1 → v4），並為 500 條完成第一輪標註。</li>
+        <li>計算統計（χ²、Cramér's V、港→台轉移矩陣、子類比例）。</li>
+        <li>起草 change log、Method 章節與網站數據檔。</li>
+      </ul>
+    </section>
+
+    <section class="panel span-2">
+      <h2><span class="lang-en">What I did myself</span><span class="lang-zh">我親自完成的工作</span></h2>
+      <p class="lang-en">I chose the topic, research question and theoretical frame; I decided every structural change to the codebook; I ran and read the 50-entry human check, found and corrected 8 mislabels and 1 source-data noise item; and I set the site's design direction and reviewed and corrected its implementation. The report text was AI-drafted, and I will rewrite it in my own words before submission.</p>
+      <p class="lang-zh">選題、研究問題與理論框架由我決定；codebook 每次結構改動由我拍板；我親自執行並閱讀 50 條人手核對，找出並修正 8 條誤標與 1 條資料雜訊；網站設計方向由我定，並由我審核與修正實作。報告文字為 AI 草擬，提交前我會以自己的話逐段改寫。</p>
+    </section>
+
+    <section class="panel span-2">
+      <h2><span class="lang-en">Two prompts that worked well</span><span class="lang-zh">兩個有效的 prompt</span></h2>
+      <ol class="lang-en">
+        <li>“The pilot is the first 15 films of the seeded sample, both regions = 30 entries. Apply the codebook, write down every hesitation, then turn each hesitation into a decision rule and say which entries the rule changes.” — produced the D1–D5 rules and a checkable re-coding list.</li>
+        <li>“Verify all 50 checked entries against their Wikidata labels; report source mismatches separately from category errors; give me error types, not just counts.” — separated data noise from annotation errors and showed the eight errors came from three rule defects.</li>
+      </ol>
+      <ol class="lang-zh">
+        <li>「試標是種子抽樣的前 15 部電影，兩個地區共 30 條。套用 codebook，逐條記錄猶豫，再把每個猶豫轉化為判斷規則，並說明新規則會改動哪幾條。」——得出 D1–D5 與可核對的改碼清單。</li>
+        <li>「把 50 條逐一對照 Wikidata 標籤；來源不符與類別錯誤分開報告；我需要錯誤類型，不只是數量。」——把資料雜訊與標註錯誤分開，顯示八個錯誤只來自三個規則缺陷。</li>
+      </ol>
+    </section>
+
+    <section class="panel span-2">
+      <h2><span class="lang-en">One AI mistake I caught</span><span class="lang-zh">我發現的一個 AI 錯誤</span></h2>
+      <p class="lang-en">仙樂飄飄處處聞 (<i>The Singing Nun</i>, TW) was labelled <b>C</b> because the agent applied its own rule “a pun or cultural reference → C” mechanically. I recognised the line as a quotation from 白居易《長恨歌》: it is classical and poetic, not colloquial. Three of the eight human-check errors were the same defect, and applying the corrected rule moved 21 further entries from C to P.</p>
+      <p class="lang-zh">仙樂飄飄處處聞（<i>The Singing Nun</i>，台）被標為 <b>C</b>，因為 agent 機械式套用自己寫的規則「雙關或文化指涉 → C」。我認出這句出自白居易《長恨歌》，屬古典詩意、非口語。50 條核對中有 3 條同屬此缺陷；套用修正後規則，再有 21 條由 C 改為 P。</p>
+    </section>
+
+    <section class="panel span-2">
+      <h2><span class="lang-en">Error statistics reported</span><span class="lang-zh">報告中的錯誤統計</span></h2>
+      <p class="lang-en">50 entries checked against Wikidata: 50/50 source labels correct; <b>8 category errors (16%) → 84% agreement</b>; 1 source-data noise item; three rule defects caused 29 further re-codings (37 in total). These numbers are reported in the Method section and are not hidden.</p>
+      <p class="lang-zh">50 條對照 Wikidata：50/50 來源標籤正確；<b>8 條類別錯誤（16%）→ 一致率 84%</b>；1 條資料雜訊；三個規則缺陷導致額外 29 條改碼（合共 37 條）。這些數字如實寫入 Method 章節。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-inner">
+      <p style="margin:0">TRAN3620 Translation Technology · CUHK</p>
+    </div>
+  </footer>
+
+  <script src="pages.js"></script>
+</body>
+</html>

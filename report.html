@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning report · Same Film, Two Worlds?</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B263B'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23F7F5F0' font-family='Georgia,serif'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand"><span class="brand-mark"></span><span>TRAN3620 · Corpus Explorer</span></div>
+        <nav class="site-nav" aria-label="Site">
+          <a href="index.html">Explorer</a>
+          <a href="codebook.html">Codebook</a>
+          <a href="report.html" aria-current="page">Report</a>
+          <a href="ai.html">AI Declaration</a>
+        </nav>
+        <button id="lang-toggle" class="lang-toggle" type="button">繁中</button>
+      </div>
+      <div class="hero">
+        <h1><span class="lang-en">Learning report</span><span class="lang-zh">學習報告</span></h1>
+        <p class="lede">
+          <span class="lang-en">Transcreation and cultural framing in English–Chinese film titles: Hong Kong vs. Taiwan.</span>
+          <span class="lang-zh">英中電影譯名的創譯與文化框架：香港 vs. 台灣。</span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="report">
+    <section class="panel span-2">
+      <h2 class="lang-en">1 · Origin</h2><h2 class="lang-zh">1 · 緣起</h2>
+      <p class="lang-en">I have always been struck by how differently the same Hollywood title lands in Hong Kong and Taiwan. What looks like a random marketing choice seemed, on closer inspection, to follow two distinct cultural habits. This project began from that curiosity.</p>
+      <p class="lang-zh">我一直很好奇：同一個荷里活片名，在香港和台灣的譯法可以差那麼遠。表面上看是隨意的行銷決定，細看卻似乎各有一套文化慣性。這個專題就從這份好奇開始。</p>
+    </section>
+
+    <section class="panel span-2">
+      <h2 class="lang-en">2 · Background</h2><h2 class="lang-zh">2 · 背景</h2>
+      <p class="lang-en">Film-title translation is a form of transcreation: the translator re-sells a film to a local audience, so titles often depart from the source. Hong Kong and Taiwan share the Chinese written script but have different spoken registers, marketing traditions and audiences, which makes their titles a clean natural experiment in cultural framing.</p>
+      <p class="lang-zh">電影譯名是一種創譯（transcreation）：譯者把電影重新推銷給本地觀眾，因此譯名往往偏離原文。香港與台灣共用中文字，但口語、行銷傳統與觀眾都不同，正好構成一個觀察文化框架的自然實驗。</p>
+    </section>
+
+    <section class="panel span-2">
+      <h2 class="lang-en">3 · Gap</h2><h2 class="lang-zh">3 · 研究缺口</h2>
+      <p class="lang-en">Existing work on film-title translation is largely qualitative and anecdotal. There is little paired-corpus, quantitative evidence that compares how Hong Kong and Taiwan translate the same English titles — so regional differences have rarely been measured at scale. For example, no study quantifies how often the same Hollywood title becomes a Cantonese idiom in Hong Kong but a genre label in Taiwan.</p>
+      <p class="lang-zh">關於電影譯名的研究大多屬質化與舉例式。少有配對語料的量化證據，比較香港與台灣如何處理同一個英文片名——兩地差異很少被大規模測量。例如，未有研究量化同一個荷里活片名，在香港變粵語口語、在台灣變類型標籤的頻率。</p>
+    </section>
+
+    <section class="panel span-2">
+      <h2 class="lang-en">4 · Questions</h2><h2 class="lang-zh">4 · 研究問題</h2>
+      <p class="lang-en">(1) Which strategies do Hong Kong and Taiwan use when translating English film titles? (2) Do the two regions differ systematically, and if so, in which categories? (3) What does that difference say about each region's cultural framing?</p>
+      <p class="lang-zh">（1）香港與台灣翻譯英文片名時，各採用哪些策略？（2）兩地是否有系統性差異？若有，出現在哪些類別？（3）這些差異說明了兩地怎樣的文化框架？</p>
+    </section>
+
+    <section class="panel span-2">
+      <h2 class="lang-en">5 · Method</h2><h2 class="lang-zh">5 · 方法</h2>
+      <p class="lang-en">I built a paired corpus of 250 English films from Wikidata (CC0), each with its Hong Kong and Taiwan Chinese title, giving 500 entries. Every entry was coded into one of five strategies (L, C, G, P, E) using Codebook v4, with a fixed priority C &gt; G &gt; P &gt; E &gt; L. A 30-entry pilot confirmed 29/30 labels; a 50-entry human check against Wikidata reached 84% agreement and found 8 category errors plus 1 source-data noise, leading to a consistency audit that re-coded 37 entries in total.</p>
+      <p class="lang-zh">我從維基數據（Wikidata，CC0）建立配對語料：250 部英語電影，每部收錄香港與台灣譯名，共 500 條。每條依 Codebook v4 編入五類策略（L、C、G、P、E），固定優先次序 C &gt; G &gt; P &gt; E &gt; L。30 條試標確認 29/30；50 條人手核對一致率 84%，發現 8 條類別錯誤與 1 條資料雜訊，並據此做一致性審計，共改碼 37 條。</p>
+    </section>
+
+    <section class="panel span-2">
+      <h2 class="lang-en">6 · Analysis</h2><h2 class="lang-zh">6 · 分析</h2>
+      <p class="lang-en">The five categories distribute very differently. Hong Kong leads in colloquial domestication (25.6% vs 8.4%) and transcreative re-naming (28.8% vs 21.2%); Taiwan leads in faithful rendering (38.4% vs 20.4%) and genre framing (20.8% vs 16.0%). The difference is highly significant: χ² = 40.47, df = 4, p &lt; 0.0001, Cramér's V = 0.285. 40.4% of the 250 pairs share the same code, and the largest shifts are P→L (23), C→L (21) and G→L (15).</p>
+      <p class="lang-zh">五類分佈差異明顯。香港在口語歸化（25.6% 對 8.4%）與創意改寫（28.8% 對 21.2%）領先；台灣則在忠實對應（38.4% 對 20.4%）與類型框定（20.8% 對 16.0%）領先。差異高度顯著：χ² = 40.47、df = 4、p &lt; 0.0001、Cramér's V = 0.285。250 對中 40.4% 兩地同碼，最大流向為 P→L（23）、C→L（21）、G→L（15）。</p>
+
+      <p class="fig-caption"><b class="lang-en">Table 1.</b> <b class="lang-zh">表一</b> <span class="lang-en">Category distribution by region.</span><span class="lang-zh">按地區的類別分佈。</span></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Category</th><th>HK n</th><th>HK %</th><th>TW n</th><th>TW %</th></tr></thead>
+          <tbody>
+            <tr><td>L</td><td>51</td><td>20.4</td><td>96</td><td>38.4</td></tr>
+            <tr><td>C</td><td>64</td><td>25.6</td><td>21</td><td>8.4</td></tr>
+            <tr><td>G</td><td>40</td><td>16.0</td><td>52</td><td>20.8</td></tr>
+            <tr><td>P</td><td>72</td><td>28.8</td><td>53</td><td>21.2</td></tr>
+            <tr><td>E</td><td>23</td><td>9.2</td><td>28</td><td>11.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="fig-caption"><b class="lang-en">Figure 1.</b> <b class="lang-zh">圖一</b> <span class="lang-en">Share of each strategy within each region.</span><span class="lang-zh">各策略在兩地內的佔比。</span></p>
+      <div class="mini-bars">
+        <div class="mini-bar"><span class="mini-label">L</span><span class="bar-track"><span class="bar hk" style="width:20.4%"></span></span><span class="mini-val">20.4%</span><span class="bar-track"><span class="bar tw" style="width:38.4%"></span></span><span class="mini-val">38.4%</span></div>
+        <div class="mini-bar"><span class="mini-label">C</span><span class="bar-track"><span class="bar hk" style="width:25.6%"></span></span><span class="mini-val">25.6%</span><span class="bar-track"><span class="bar tw" style="width:8.4%"></span></span><span class="mini-val">8.4%</span></div>
+        <div class="mini-bar"><span class="mini-label">G</span><span class="bar-track"><span class="bar hk" style="width:16.0%"></span></span><span class="mini-val">16.0%</span><span class="bar-track"><span class="bar tw" style="width:20.8%"></span></span><span class="mini-val">20.8%</span></div>
+        <div class="mini-bar"><span class="mini-label">P</span><span class="bar-track"><span class="bar hk" style="width:28.8%"></span></span><span class="mini-val">28.8%</span><span class="bar-track"><span class="bar tw" style="width:21.2%"></span></span><span class="mini-val">21.2%</span></div>
+        <div class="mini-bar"><span class="mini-label">E</span><span class="bar-track"><span class="bar hk" style="width:9.2%"></span></span><span class="mini-val">9.2%</span><span class="bar-track"><span class="bar tw" style="width:11.2%"></span></span><span class="mini-val">11.2%</span></div>
+        <p class="legend"><span class="sw hk"></span> <span class="lang-en">Hong Kong</span><span class="lang-zh">香港</span> &nbsp; <span class="sw tw"></span> <span class="lang-en">Taiwan</span><span class="lang-zh">台灣</span></p>
+      </div>
+    </section>
+
+    <section class="panel span-2">
+      <h2 class="lang-en">7 · Conclusion</h2><h2 class="lang-zh">7 · 結論</h2>
+      <p class="lang-en">A film title is never just a title. Hong Kong frames a film as local, everyday life — through colloquial Cantonese and creative re-naming — while Taiwan keeps closer to the source and, when it rewrites, signals a familiar genre. <i>Raining Stones</i> → 頂硬上 (HK) versus 雨石 (TW) is this pattern in miniature. Transcreation is not random; it follows each region's cultural frame.</p>
+      <p class="lang-zh">片名從來不只是片名。香港把電影框成本地日常生活——靠粵語口語與創意改寫；台灣則較貼近原文，改寫時偏向標示熟悉的片種。<i>Raining Stones</i> 的 頂硬上（港）對 雨石（台），就是這個模式的縮影。創譯並非隨機，而是跟著各地的文化框架走。</p>
+    </section>
+
+    <section class="panel span-2">
+      <h2 class="lang-en">8 · Reflection</h2><h2 class="lang-zh">8 · 反思</h2>
+      <p class="lang-en">The main limitation is single-coder annotation: the 50-entry check (84% agreement) is the only independent reliability evidence. Plot explication (E) is small — only 51 entries (10.2%) — and colloquial domestication (C) is strongly correlated with Hong Kong, so the chi-square test is conservative. The fact that classical puns such as 仙樂飄飄處處聞 were initially misread as colloquial also shows why human checking matters. A second annotator and a larger sample would strengthen the claims.</p>
+      <p class="lang-zh">主要限制是單一標註者：50 條核對（84%）是唯一的獨立信度證據。劇情明示（E）樣本偏小——只有 51 條（10.2%）——且口語歸化（C）與香港高度相關，卡方檢定屬保守。像 仙樂飄飄處處聞 這類文言雙關一度被誤判為口語，也說明人手核對的必要。加入第二位標註者與更大樣本，將更能支持結論。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-inner">
+      <p style="margin:0">TRAN3620 Translation Technology · CUHK</p>
+    </div>
+  </footer>
+
+  <script src="pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codebook · Same Film, Two Worlds?</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B263B'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23F7F5F0' font-family='Georgia,serif'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand"><span class="brand-mark"></span><span>TRAN3620 · Corpus Explorer</span></div>
+        <nav class="site-nav" aria-label="Site">
+          <a href="index.html">Explorer</a>
+          <a href="codebook.html" aria-current="page">Codebook</a>
+          <a href="report.html">Report</a>
+          <a href="ai.html">AI Declaration</a>
+        </nav>
+        <button id="lang-toggle" class="lang-toggle" type="button">繁中</button>
+      </div>
+      <div class="hero">
+        <h1><span class="lang-en">Codebook v4</span><span class="lang-zh">Codebook v4 編碼手冊</span></h1>
+        <p class="lede">
+          <span class="lang-en">Five strategies, six elements each, with a fixed decision order.</span>
+          <span class="lang-zh">五個策略類別，每類六個要素，並有固定判定次序。</span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="codebook">
+    <section class="panel span-2">
+      <p class="lang-en">Decision priority: <b>C &gt; G &gt; P &gt; E &gt; L</b>. Reliability: 30-entry pilot (29/30 confirmed) and a 50-entry human check (84% agreement; 8 category errors + 1 source-data noise; 37 recodes after a consistency audit).</p>
+      <p class="lang-zh">判定優先次序：<b>C &gt; G &gt; P &gt; E &gt; L</b>。信度：30 條試標（29/30 確認）、50 條人手核對（一致率 84%；8 條類別錯誤＋1 條資料雜訊；一致性審計後共改碼 37 條）。</p>
+    </section>
+
+    <article class="panel cb-card span-2">
+      <h2><span class="lang-en">L — Faithful rendering</span><span class="lang-zh">L — 忠實對應（直譯／音譯）</span></h2>
+      <dl class="lang-en">
+        <dt>Definition</dt><dd>The Chinese title carries the same referential content as the English — literally, idiomatically, or, for names, by conventional transliteration. Nothing is added, dropped or reframed.</dd>
+        <dt>Theory source</dt><dd>Vinay &amp; Darbelnet literal translation and borrowing; Nida formal equivalence.</dd>
+        <dt>Decision rule</dt><dd>Can you recover the English title without knowing the plot, with nothing added? → L. <code>form</code> = literal or transliteration.</dd>
+        <dt>Examples</dt><dd>+ 北西北 (<i>North by Northwest</i>); 藍絲絨 (<i>Blue Velvet</i>); 派特森 (<i>Paterson</i>). − 絕命終結站3 is not L: 絕命 is a genre claim.</dd>
+        <dt>Boundary case</dt><dd>蜘蛛俠 (<i>Spider-Man</i>): 蜘蛛 translates “spider”, but 俠 is the HK superhero naming convention → G, not L. Compare 亞瑟王 (<i>King Arthur</i>): 王 = “king”, a literal word → L.</dd>
+      </dl>
+      <dl class="lang-zh">
+        <dt>定義</dt><dd>中文片名與英文片名所指相同——可直譯、可用地道成語；人名地名採用慣用音譯。沒有增加、刪減或重新框定。</dd>
+        <dt>理論出處</dt><dd>Vinay 與 Darbelnet 的直譯與借用；Nida 的形式對等。</dd>
+        <dt>判斷規則</dt><dd>不看劇情就能還原英文原名，而且沒有加料？→ L。<code>form</code> 記直譯或音譯。</dd>
+        <dt>正反例</dt><dd>＋ 北西北（<i>North by Northwest</i>）、藍絲絨（<i>Blue Velvet</i>）、派特森（<i>Paterson</i>）。－ 絕命終結站3 不是 L：絕命是類型宣稱。</dd>
+        <dt>邊界案例</dt><dd>蜘蛛俠（<i>Spider-Man</i>）：「蜘蛛」譯 spider，但「俠」是香港超級英雄命名慣例 → G。對照 亞瑟王（<i>King Arthur</i>）：「王」即 king 的直接對應 → L。</dd>
+      </dl>
+    </article>
+
+    <article class="panel cb-card span-2">
+      <h2><span class="lang-en">C — Colloquial domestication</span><span class="lang-zh">C — 口語歸化</span></h2>
+      <dl class="lang-en">
+        <dt>Definition</dt><dd>Spoken-register lexis: Cantonese words and particles, Taiwanese Mandarin colloquialisms, internet or gaming slang, or a pun that only works when spoken. Written or classical Chinese does not count here.</dd>
+        <dt>Theory source</dt><dd>Venuti domestication; Vinay &amp; Darbelnet adaptation; Delabastita on puns.</dd>
+        <dt>Decision rule</dt><dd>Does the title contain a spoken-register item (唔/咗/嘅/冇/抵死/大鑊/抓狂/超狂/躺平/滿血…)? → C.</dd>
+        <dt>Examples</dt><dd>+ 頂硬上 (<i>Raining Stones</i>); 大鑊密探 (<i>The Informant!</i>); 超狂亨利 (<i>Hardcore Henry</i>). − 仙樂飄飄處處聞 (<i>The Singing Nun</i>) is a classical quotation → P.</dd>
+        <dt>Boundary case</dt><dd>抓狂美術館 (<i>The Square</i>, TW) uses spoken 抓狂 → C; 方寸見人心 (same film, HK) is a written pun → P. Register decides, not the pun.</dd>
+      </dl>
+      <dl class="lang-zh">
+        <dt>定義</dt><dd>使用口語層詞彙：粵語詞與語氣詞、台灣國語口語、網絡或遊戲潮語，或只有口語才成立的雙關。書面語或文言，即使是雙關，也不歸此類。</dd>
+        <dt>理論出處</dt><dd>Venuti 歸化；Vinay 與 Darbelnet 的 adaptation；Delabastita 論雙關。</dd>
+        <dt>判斷規則</dt><dd>是否含有口語層詞彙（唔/咗/嘅/冇/抵死/大鑊/抓狂/超狂/躺平/滿血…）？→ C。</dd>
+        <dt>正反例</dt><dd>＋ 頂硬上（<i>Raining Stones</i>）、大鑊密探（<i>The Informant!</i>）、超狂亨利（<i>Hardcore Henry</i>）。－ 仙樂飄飄處處聞（<i>The Singing Nun</i>）是古典詩句 → P。</dd>
+        <dt>邊界案例</dt><dd>抓狂美術館（<i>The Square</i>，台）用口語「抓狂」→ C；方寸見人心（同片，港）是書面語雙關 → P。判斷關鍵是語域，不是有沒有雙關。</dd>
+      </dl>
+    </article>
+
+    <article class="panel cb-card span-2">
+      <h2><span class="lang-en">G — Genre framing</span><span class="lang-zh">G — 類型框定</span></h2>
+      <dl class="lang-en">
+        <dt>Definition</dt><dd>Genre-formula vocabulary that signals the film's type or intensity rather than its story — the commercial register of HK and TW film marketing.</dd>
+        <dt>Theory source</dt><dd>Vermeer Skopos theory; Toury translation norms.</dd>
+        <dt>Decision rule</dt><dd>Does the title contain a genre-formula item from the closed list (猛鬼/絕命/神鬼/致命/全面/終極/追殺令/戰警/奇兵/英豪/風暴, or the “X俠” convention)? → G.</dd>
+        <dt>Examples</dt><dd>+ 絕命終結站3; 猛鬼追魂III：地獄之城; 神鬼戰士II; 紅潮風暴 (<i>Crimson Tide</i>). − 亞瑟王 (<i>King Arthur</i>) is L: 王 = “king”.</dd>
+        <dt>Boundary case</dt><dd>經典老爺車 (<i>Gran Torino</i>, TW): 經典 is an evaluative claim, not a genre noun → G. 老爺車 alone would be L.</dd>
+      </dl>
+      <dl class="lang-zh">
+        <dt>定義</dt><dd>加入類型公式詞，提示片種或強度而非劇情——港台片商的商業語域。</dd>
+        <dt>理論出處</dt><dd>Vermeer 目的論（Skopos）；Toury 翻譯規範。</dd>
+        <dt>判斷規則</dt><dd>是否含有封閉清單內的類型公式詞（猛鬼/絕命/神鬼/致命/全面/終極/追殺令/戰警/奇兵/英豪/風暴，或「X俠」慣例）？→ G。</dd>
+        <dt>正反例</dt><dd>＋ 絕命終結站3、猛鬼追魂III：地獄之城、神鬼戰士II、紅潮風暴（<i>Crimson Tide</i>）。－ 亞瑟王（<i>King Arthur</i>）是 L：「王」即 king。</dd>
+        <dt>邊界案例</dt><dd>經典老爺車（<i>Gran Torino</i>，台）：「經典」是評價性強度標記 → G。若只有「老爺車」，則屬 L。</dd>
+      </dl>
+    </article>
+
+    <article class="panel cb-card span-2">
+      <h2><span class="lang-en">P — Transcreative re-naming</span><span class="lang-zh">P — 創意改寫</span></h2>
+      <dl class="lang-en">
+        <dt>Definition</dt><dd>Re-creation rather than translation: literary or classical wording, a written-register pun, a cultural reference (poem, song, older film title, wuxia frame), or a thematic restatement.</dd>
+        <dt>Theory source</dt><dd>Venuti domestication; Chesterman pragmatic/semantic restructuring; transcreation in advertising (Gaballo).</dd>
+        <dt>Decision rule</dt><dd>Neither spoken-register (C) nor genre-formula (G), but it departs from the English by literary/creative re-wording or cultural reference? → P.</dd>
+        <dt>Examples</dt><dd>+ 仙樂飄飄處處聞 (<i>The Singing Nun</i>); 方寸見人心 (<i>The Square</i>); 情尋褒曼小島 (<i>Bergman Island</i>); 騎士情史 (<i>Knave of Hearts</i>). − 頂硬上 is Cantonese colloquial → C.</dd>
+        <dt>Boundary case</dt><dd>五腥級盛宴 (<i>The Menu</i>, HK) puns 五星級 → written pun → P; 超狂亨利 uses internet slang 超狂 → C.</dd>
+      </dl>
+      <dl class="lang-zh">
+        <dt>定義</dt><dd>重新創作而非翻譯：文言或文學措辭、書面語雙關、文化指涉（詩詞、歌曲、舊片名、武俠框架），或主題式重述。</dd>
+        <dt>理論出處</dt><dd>Venuti 歸化；Chesterman 語用／語義重組；廣告翻譯的創譯（Gaballo）。</dd>
+        <dt>判斷規則</dt><dd>既非口語（C）也非類型公式（G），卻以文學／創意措辭或文化指涉偏離原文？→ P。</dd>
+        <dt>正反例</dt><dd>＋ 仙樂飄飄處處聞（<i>The Singing Nun</i>）、方寸見人心（<i>The Square</i>）、情尋褒曼小島（<i>Bergman Island</i>）、騎士情史（<i>Knave of Hearts</i>）。－ 頂硬上是粵語口語 → C。</dd>
+        <dt>邊界案例</dt><dd>五腥級盛宴（<i>The Menu</i>，港）諧「五星級」→ 書面雙關 → P；超狂亨利用潮語「超狂」→ C。</dd>
+      </dl>
+    </article>
+
+    <article class="panel cb-card span-2">
+      <h2><span class="lang-en">E — Plot explication</span><span class="lang-zh">E — 劇情明示</span></h2>
+      <dl class="lang-en">
+        <dt>Definition</dt><dd>The title names story content the English leaves out: the premise, the main character or occupation, the setting, or a documentary's subject.</dd>
+        <dt>Theory source</dt><dd>Blum-Kulka explicitation hypothesis; Vermeer Skopos theory.</dd>
+        <dt>Decision rule</dt><dd>Does the Chinese name a person, occupation, event or subject the English does not name? → E. (If it only restates the theme, it is P.)</dd>
+        <dt>Examples</dt><dd>+ 解碼遊戲 (<i>The Imitation Game</i>); 變腦 (<i>Being John Malkovich</i>); 紐約書評：爭鳴50年 (<i>The 50 Year Argument</i>). − 月球漫遊 (<i>Moon</i>) adds only a classifier → L.</dd>
+        <dt>Boundary case</dt><dd>天作之合 (<i>Materialists</i>) restates the theme without naming the plot → P; 紐約書評：爭鳴50年 names the actual subject → E.</dd>
+      </dl>
+      <dl class="lang-zh">
+        <dt>定義</dt><dd>說出英文片名沒有說明的劇情內容：前提、主角或職業、場景，或紀錄片的題材。</dd>
+        <dt>理論出處</dt><dd>Blum-Kulka 明示化假說；Vermeer 目的論。</dd>
+        <dt>判斷規則</dt><dd>中文是否點出英文沒有的劇情、人物、職業或題材？→ E。（若只是重述主題，則屬 P。）</dd>
+        <dt>正反例</dt><dd>＋ 解碼遊戲（<i>The Imitation Game</i>）、變腦（<i>Being John Malkovich</i>）、紐約書評：爭鳴50年（<i>The 50 Year Argument</i>）。－ 月球漫遊（<i>Moon</i>）只加分類詞 → L。</dd>
+        <dt>邊界案例</dt><dd>天作之合（<i>Materialists</i>）只重述主題而沒有點出劇情 → P；紐約書評：爭鳴50年點出真正題材 → E。</dd>
+      </dl>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-inner">
+      <p style="margin:0">TRAN3620 Translation Technology · CUHK</p>
+    </div>
+  </footer>
+
+  <script src="pages.js"></script>
+</body>
+</html>
