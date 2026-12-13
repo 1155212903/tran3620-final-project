@@ -473,3 +473,12 @@ html[data-lang="zh"] .lang-en { display: none; }
 #corpus-table th:nth-child(9), #corpus-table td:nth-child(9) {
   white-space: nowrap;
 }
+
+.pair-warn { color: #8a4b3a; margin: 4px 0 10px; }
+.pair-detail .chip-btn { margin-top: 10px; margin-right: 8px; }
+tbody tr.pair-highlight { animation: pairFlash 1.4s ease; }
+@keyframes pairFlash {
+  0% { background: #f6ecd6; }
+  35% { background: #f3d69a; }
+  100% { background: #f6ecd6; }
+}

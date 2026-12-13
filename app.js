@@ -89,6 +89,9 @@
       yes: 'yes',
       no: 'no',
       pairDetail: 'Title pair',
+      pairHidden: 'This pair is hidden by the current filters.',
+      clearFiltersBtn: 'Clear filters',
+      clearPair: 'Clear pair',
       lblSearch: 'Search',
       lblRegion: 'Region',
       lblCategory: 'Category',
@@ -158,6 +161,9 @@
       yes: '是',
       no: '否',
       pairDetail: '片名對',
+      pairHidden: '此片名對被目前的篩選條件隱藏。',
+      clearFiltersBtn: '清除篩選',
+      clearPair: '清除片名對',
       lblSearch: '搜尋',
       lblRegion: '地區',
       lblCategory: '類別',
@@ -843,6 +849,7 @@
         setState({ pair: state.pair === e.pair_id ? null : e.pair_id });
         renderTable();
         renderPairDetail();
+        if (state.pair) scrollToPair();
       }
       tr.addEventListener('click', togglePair);
       tr.addEventListener('keydown', function (ev) {
@@ -868,6 +875,20 @@
     });
   }
 
+  function scrollToPair() {
+    if (!state.pair) return;
+    var wrap = el('corpus-table').closest('.table-wrap');
+    var panel = el('corpus-table').closest('.table-panel');
+    var hl = document.querySelector('#table-body tr.pair-highlight');
+    if (wrap && hl) {
+      var rect = hl.getBoundingClientRect();
+      var wrapRect = wrap.getBoundingClientRect();
+      var target = wrap.scrollTop + (rect.top - wrapRect.top) - wrap.clientHeight / 2;
+      wrap.scrollTop = Math.max(0, target);
+    }
+    if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function renderPairDetail() {
     var box = el('pair-detail');
     if (!state.pair) {
@@ -880,9 +901,32 @@
       box.hidden = true;
       return;
     }
+
+    var inView = filteredData().some(function (e) { return e.pair_id === state.pair; });
     box.hidden = false;
+    box.innerHTML = '';
+
     var h = document.createElement('h3');
     h.textContent = t('pairDetail') + ' · ' + pairEntries[0].source_text;
+    box.appendChild(h);
+
+    if (!inView) {
+      var warn = document.createElement('p');
+      warn.className = 'pair-warn';
+      warn.textContent = t('pairHidden');
+      box.appendChild(warn);
+      var clearFilters = document.createElement('button');
+      clearFilters.className = 'chip-btn';
+      clearFilters.type = 'button';
+      clearFilters.textContent = t('clearFiltersBtn');
+      clearFilters.addEventListener('click', function () {
+        setState({ region: 'all', category: 'all', checked: 'all', genre: 'all', decade: 'all', q: '' });
+        renderAll();
+        scrollToPair();
+      });
+      box.appendChild(clearFilters);
+    }
+
     var row = document.createElement('div');
     row.className = 'pair-row';
     pairEntries.forEach(function (e) {
@@ -892,14 +936,22 @@
       title.className = 'title';
       title.textContent = regionName(e.region) + ' · ' + e.target_text;
       var meta = document.createElement('div');
-      meta.textContent = e.category + ' (' + catName(e.category) + ') · ' + e.year;
+      meta.textContent = catName(e.category) + ' · ' + e.year;
       item.appendChild(title);
       item.appendChild(meta);
       row.appendChild(item);
     });
-    box.innerHTML = '';
-    box.appendChild(h);
     box.appendChild(row);
+
+    var clearPair = document.createElement('button');
+    clearPair.className = 'chip-btn';
+    clearPair.type = 'button';
+    clearPair.textContent = t('clearPair');
+    clearPair.addEventListener('click', function () {
+      setState({ pair: null });
+      renderAll();
+    });
+    box.appendChild(clearPair);
   }
 
   // ---------- CSV export ----------
@@ -1002,6 +1054,7 @@
     window.addEventListener('popstate', function () {
       state = stateFromURL();
       renderAll();
+      if (state.pair) scrollToPair();
     });
   }
 
@@ -1012,6 +1065,7 @@
     try { localStorage.setItem('tran3620-lang', state.lang); } catch (e) {}
     bindEvents();
     renderAll();
+    if (state.pair) scrollToPair();
   }
 
   if (typeof echarts === 'undefined') {
