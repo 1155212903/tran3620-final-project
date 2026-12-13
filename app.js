@@ -886,8 +886,12 @@
       var target = wrap.scrollTop + (rect.top - wrapRect.top) - wrap.clientHeight / 2;
       wrap.scrollTop = Math.max(0, target);
     }
-    if (panel && panel.scrollIntoView) {
-      panel.scrollIntoView({ behavior: (opts && opts.smooth) ? 'smooth' : 'auto', block: 'start' });
+    if (panel && (!opts || opts.page !== false)) {
+      var root = document.documentElement;
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';  // temporarily disable CSS smooth
+      window.scrollTo(0, panel.getBoundingClientRect().top + window.pageYOffset - 12);
+      root.style.scrollBehavior = prev;
     }
   }
 
@@ -897,7 +901,7 @@
     if (!state.pair) return;
     var tries = 0;
     function once() {
-      scrollToPair({ smooth: tries === 0 });
+      scrollToPair({ smooth: false, page: tries === 0 });
       tries += 1;
       if (tries < 3) setTimeout(once, 250);
     }
