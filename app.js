@@ -875,7 +875,7 @@
     });
   }
 
-  function scrollToPair() {
+  function scrollToPair(opts) {
     if (!state.pair) return;
     var wrap = el('corpus-table').closest('.table-wrap');
     var panel = el('corpus-table').closest('.table-panel');
@@ -886,7 +886,28 @@
       var target = wrap.scrollTop + (rect.top - wrapRect.top) - wrap.clientHeight / 2;
       wrap.scrollTop = Math.max(0, target);
     }
-    if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (panel && panel.scrollIntoView) {
+      panel.scrollIntoView({ behavior: (opts && opts.smooth) ? 'smooth' : 'auto', block: 'start' });
+    }
+  }
+
+  // Recompute after layout/fonts settle: row heights change once the webfont loads,
+  // which makes the first scrollTop calculation too small.
+  function settlePairScroll() {
+    if (!state.pair) return;
+    var tries = 0;
+    function once() {
+      scrollToPair({ smooth: tries === 0 });
+      tries += 1;
+      if (tries < 3) setTimeout(once, 250);
+    }
+    requestAnimationFrame(function () {
+      once();
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(once);
+      }
+      window.addEventListener('load', once, { once: true });
+    });
   }
 
   function renderPairDetail() {
@@ -1054,7 +1075,7 @@
     window.addEventListener('popstate', function () {
       state = stateFromURL();
       renderAll();
-      if (state.pair) scrollToPair();
+      if (state.pair) settlePairScroll();
     });
   }
 
@@ -1065,7 +1086,7 @@
     try { localStorage.setItem('tran3620-lang', state.lang); } catch (e) {}
     bindEvents();
     renderAll();
-    if (state.pair) scrollToPair();
+    if (state.pair) settlePairScroll();
   }
 
   if (typeof echarts === 'undefined') {
